@@ -69,3 +69,5 @@ jobs:
 # Rebuild trigger: include latest private MindGym release source.
 
 # Rebuild trigger: compile latest status bar inset import.
+
+# Rebuild trigger: add 16dp top offset to Schulte and Stroop screens.
