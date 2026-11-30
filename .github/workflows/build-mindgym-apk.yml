@@ -28,7 +28,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: muanho2201/mindgym
-          ref: ${{ inputs.source_branch }}
+          ref: ${{ inputs.source_branch || 'release' }}
           token: ${{ secrets.MINDGYM_SOURCE_TOKEN }}
           path: source
 
