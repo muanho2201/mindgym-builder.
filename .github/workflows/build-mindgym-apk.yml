@@ -71,3 +71,5 @@ jobs:
 # Rebuild trigger: compile latest status bar inset import.
 
 # Rebuild trigger: add 16dp top offset to Schulte and Stroop screens.
+
+# Rebuild trigger: correct single application-level system inset handling.
