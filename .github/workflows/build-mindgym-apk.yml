@@ -1,6 +1,8 @@
 name: MindGym Android APK (private source)
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       source_branch:
