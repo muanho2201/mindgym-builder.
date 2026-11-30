@@ -67,3 +67,5 @@ jobs:
           fail_on_unmatched_files: true
 
 # Rebuild trigger: include latest private MindGym release source.
+
+# Rebuild trigger: compile latest status bar inset import.
