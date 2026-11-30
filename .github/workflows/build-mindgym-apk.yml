@@ -73,3 +73,5 @@ jobs:
 # Rebuild trigger: add 16dp top offset to Schulte and Stroop screens.
 
 # Rebuild trigger: correct single application-level system inset handling.
+
+# Rebuild trigger: add playable Memory Grid game.
