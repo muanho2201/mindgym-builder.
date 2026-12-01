@@ -93,3 +93,5 @@ jobs:
 # Build trigger: Light Minimal redesign shell and compact level EXP card.
 
 # Rebuild trigger: fix composable context lookup in statistics screen.
+
+# Rebuild trigger: apply live accent/font settings and clear placeholder profile data.
