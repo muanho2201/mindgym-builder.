@@ -91,3 +91,5 @@ jobs:
 # Rebuild trigger: restore Compose imports after Stroop screen extraction.
 
 # Build trigger: Light Minimal redesign shell and compact level EXP card.
+
+# Rebuild trigger: fix composable context lookup in statistics screen.
