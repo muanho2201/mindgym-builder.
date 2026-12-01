@@ -83,3 +83,5 @@ jobs:
 # Rebuild trigger: add playable Sudoku game.
 
 # Rebuild trigger: replace Sudoku with timed Arithmetic Challenge.
+
+# Rebuild trigger: ensure mixed mode combines multiple operations.
