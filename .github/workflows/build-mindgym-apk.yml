@@ -125,3 +125,5 @@ jobs:
 # Rebuild trigger: keep found Schulte cells visually unchanged
 
 # Rebuild trigger: Find Letter Light Minimal UI refinement
+
+# Rebuild trigger: add quiet ambient music only to general navigation screens; keep gameplay silent.
