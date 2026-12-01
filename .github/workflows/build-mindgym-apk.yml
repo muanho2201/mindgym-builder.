@@ -109,3 +109,5 @@ jobs:
 # Rebuild trigger: fix missing Compose imports in Memory Grid UI.
 
 # Rebuild trigger: Light Minimal UI redesign for Stroop Test.
+
+# Trigger build after making Stroop Test Vietnamese-only
