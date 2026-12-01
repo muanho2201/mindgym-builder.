@@ -87,3 +87,5 @@ jobs:
 # Rebuild trigger: ensure mixed mode combines multiple operations.
 
 # Rebuild trigger: separate app entry point, navigation, and home screen.
+
+# Rebuild trigger: restore Compose imports after Stroop screen extraction.
