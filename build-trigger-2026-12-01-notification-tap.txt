@@ -1,0 +1,1 @@
+Build private mindgym release with notification content intent to launch MainActivity.
