@@ -147,3 +147,5 @@ jobs:
 # Rebuild trigger: validate corrected bilingual localization compilation.
 
 # Rebuild trigger: include final bilingual UI wording refinements.
+
+# Rebuild trigger: include corrected Find Letter bilingual introduction.
