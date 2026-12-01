@@ -101,3 +101,5 @@ jobs:
 # Trigger build for MindGym session history integration
 
 # Rebuild trigger: persist Speed Reader timed mode results.
+
+# Rebuild trigger: connect home total score to saved session history.
