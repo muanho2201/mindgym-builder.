@@ -81,3 +81,5 @@ jobs:
 # Rebuild trigger: slightly increase Reaction Test difficulty.
 
 # Rebuild trigger: add playable Sudoku game.
+
+# Rebuild trigger: replace Sudoku with timed Arithmetic Challenge.
