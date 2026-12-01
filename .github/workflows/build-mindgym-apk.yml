@@ -143,3 +143,5 @@ jobs:
 # Rebuild trigger: add modest safe padding so full MindGym logo text stays visible in launcher.
 
 # Rebuild trigger: validate bilingual Vietnamese-English UI localization.
+
+# Rebuild trigger: validate corrected bilingual localization compilation.
