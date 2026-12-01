@@ -111,3 +111,5 @@ jobs:
 # Rebuild trigger: Light Minimal UI redesign for Stroop Test.
 
 # Trigger build after making Stroop Test Vietnamese-only
+
+# Retry build after fixing Stroop language references
