@@ -121,3 +121,5 @@ jobs:
 # Trigger build for Reaction Test Light Minimal redesign
 
 # Trigger build for Schulte Light Minimal UI redesign
+
+# Rebuild trigger: keep found Schulte cells visually unchanged
