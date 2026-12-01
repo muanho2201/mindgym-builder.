@@ -127,3 +127,5 @@ jobs:
 # Rebuild trigger: Find Letter Light Minimal UI refinement
 
 # Rebuild trigger: add quiet ambient music only to general navigation screens; keep gameplay silent.
+
+# Rebuild trigger: increase ambient music volume for general screens.
