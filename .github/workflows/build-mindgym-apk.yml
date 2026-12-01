@@ -115,3 +115,5 @@ jobs:
 # Retry build after fixing Stroop language references
 
 # Trigger build for Stroop duration selector layout fix
+
+# Trigger build for Arithmetic screen Light Minimal redesign
