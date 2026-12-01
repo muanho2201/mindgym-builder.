@@ -85,3 +85,5 @@ jobs:
 # Rebuild trigger: replace Sudoku with timed Arithmetic Challenge.
 
 # Rebuild trigger: ensure mixed mode combines multiple operations.
+
+# Rebuild trigger: separate app entry point, navigation, and home screen.
