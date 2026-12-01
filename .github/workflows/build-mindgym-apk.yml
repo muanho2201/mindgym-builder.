@@ -99,3 +99,5 @@ jobs:
 # Rebuild trigger: repair Compose nesting and connect settings callbacks correctly.
 
 # Trigger build for MindGym session history integration
+
+# Rebuild trigger: persist Speed Reader timed mode results.
