@@ -145,3 +145,5 @@ jobs:
 # Rebuild trigger: validate bilingual Vietnamese-English UI localization.
 
 # Rebuild trigger: validate corrected bilingual localization compilation.
+
+# Rebuild trigger: include final bilingual UI wording refinements.
