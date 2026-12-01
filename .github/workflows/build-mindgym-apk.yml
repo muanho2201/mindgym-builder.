@@ -157,3 +157,5 @@ jobs:
 # Rebuild trigger: add daily motivational notifications and consecutive-day streak reminders.
 
 # Rebuild trigger: persist recent notification history to avoid repeated messages.
+
+# Rebuild trigger: separate morning/evening streak reminders from other daily brain prompts.
