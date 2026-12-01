@@ -139,3 +139,5 @@ jobs:
 # Rebuild trigger: use the user-approved MindGym logo artwork with safe adaptive-icon padding.
 
 # Rebuild trigger: fix launcher icon bitmap resource and preserve original artwork.
+
+# Rebuild trigger: add modest safe padding so full MindGym logo text stays visible in launcher.
