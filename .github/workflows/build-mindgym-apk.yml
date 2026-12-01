@@ -131,3 +131,5 @@ jobs:
 # Rebuild trigger: increase ambient music volume for general screens.
 
 # Rebuild trigger: add approved MindGym adaptive launcher icon.
+
+# Rebuild trigger: reduce launcher artwork scale and improve icon spacing.
