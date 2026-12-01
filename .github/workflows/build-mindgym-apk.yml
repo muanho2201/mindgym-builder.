@@ -153,3 +153,5 @@ jobs:
 # Rebuild trigger: add English exercise content for Speed Reader and Moving Reader.
 
 # Rebuild trigger: shuffle Speed Reader passages for every new session.
+
+# Rebuild trigger: add daily motivational notifications and consecutive-day streak reminders.
