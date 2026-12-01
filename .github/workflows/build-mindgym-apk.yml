@@ -151,3 +151,5 @@ jobs:
 # Rebuild trigger: include corrected Find Letter bilingual introduction.
 
 # Rebuild trigger: add English exercise content for Speed Reader and Moving Reader.
+
+# Rebuild trigger: shuffle Speed Reader passages for every new session.
