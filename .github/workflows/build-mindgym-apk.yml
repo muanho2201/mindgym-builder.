@@ -137,3 +137,5 @@ jobs:
 # Rebuild trigger: use the brain-only MindGym launcher icon.
 
 # Rebuild trigger: use the user-approved MindGym logo artwork with safe adaptive-icon padding.
+
+# Rebuild trigger: fix launcher icon bitmap resource and preserve original artwork.
