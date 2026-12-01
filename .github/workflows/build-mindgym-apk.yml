@@ -97,3 +97,5 @@ jobs:
 # Rebuild trigger: apply live accent/font settings and clear placeholder profile data.
 
 # Rebuild trigger: repair Compose nesting and connect settings callbacks correctly.
+
+# Trigger build for MindGym session history integration
