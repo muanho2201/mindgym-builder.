@@ -1,0 +1,1 @@
+Rebuild trigger: use exact alarms for MindGym reminders with user-granted special access and safe inexact fallback.
