@@ -1,0 +1,1 @@
+Trigger APK build from private MindGym release branch after updating the daily notification schedule to seven slots.
