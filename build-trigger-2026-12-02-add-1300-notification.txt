@@ -1,0 +1,1 @@
+Trigger APK build from private MindGym release with the additional 13:00 daily notification slot.
