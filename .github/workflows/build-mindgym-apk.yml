@@ -28,7 +28,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: muanho2201/mindgym
-          ref: ${{ inputs.source_branch || 'release' }}
+          ref: ${{ inputs.source_branch || 'feature/admob-test-ads' }}
           token: ${{ secrets.MINDGYM_SOURCE_TOKEN }}
           path: source
 
