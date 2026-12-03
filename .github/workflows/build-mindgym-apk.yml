@@ -1,4 +1,4 @@
-name: MindGym Android APK (private source)
+name: MindGym Android APK and signed AAB (private source)
 
 on:
   push:
@@ -53,8 +53,27 @@ jobs:
           yes | sdkmanager --licenses
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
-      - name: Build debug APK
-        run: gradle --no-daemon -p source assembleDebug
+      - name: Restore upload keystore from Actions secret
+        env:
+          MINDGYM_UPLOAD_KEYSTORE_BASE64: ${{ secrets.MINDGYM_UPLOAD_KEYSTORE_BASE64 }}
+        run: |
+          test -n "$MINDGYM_UPLOAD_KEYSTORE_BASE64"
+          printf '%s' "$MINDGYM_UPLOAD_KEYSTORE_BASE64" | base64 --decode > source/mindgym-upload.jks
+          test -s source/mindgym-upload.jks
+
+      - name: Build debug APK and signed release AAB
+        env:
+          MINDGYM_UPLOAD_KEYSTORE_PATH: ${{ github.workspace }}/source/mindgym-upload.jks
+          MINDGYM_UPLOAD_STORE_PASSWORD: ${{ secrets.MINDGYM_UPLOAD_STORE_PASSWORD }}
+          MINDGYM_UPLOAD_KEY_ALIAS: ${{ secrets.MINDGYM_UPLOAD_KEY_ALIAS }}
+          MINDGYM_UPLOAD_KEY_PASSWORD: ${{ secrets.MINDGYM_UPLOAD_KEY_PASSWORD }}
+        run: |
+          gradle --no-daemon -p source assembleDebug
+          gradle --no-daemon -p source bundleRelease
+
+      - name: Remove temporary upload keystore
+        if: always()
+        run: rm -f source/mindgym-upload.jks
 
       - name: Publish APK to this public builder repository
         uses: softprops/action-gh-release@v2
@@ -63,7 +82,7 @@ jobs:
           name: MindGym APK Build ${{ github.run_number }}
           prerelease: true
           generate_release_notes: false
-          files: source/app/build/outputs/apk/debug/app-debug.apk
+          files: |\n            source/app/build/outputs/apk/debug/app-debug.apk\n            source/app/build/outputs/bundle/release/app-release.aab
           fail_on_unmatched_files: true
 
 # Rebuild trigger: include latest private MindGym release source.
