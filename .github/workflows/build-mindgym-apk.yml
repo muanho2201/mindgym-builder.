@@ -159,3 +159,5 @@ jobs:
 # Rebuild trigger: persist recent notification history to avoid repeated messages.
 
 # Rebuild trigger: separate morning/evening streak reminders from other daily brain prompts.
+
+# Rebuild trigger: AdMob SDK Kotlin compatibility and navigation callback fix.
