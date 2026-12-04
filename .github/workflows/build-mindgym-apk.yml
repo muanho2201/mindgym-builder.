@@ -38,10 +38,10 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Set up Gradle 8.9
+      - name: Set up Gradle 8.11.1
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "8.9"
+          gradle-version: "8.11.1"
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
@@ -51,7 +51,7 @@ jobs:
       - name: Install Android SDK packages
         run: |
           yes | sdkmanager --licenses
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          sdkmanager "platforms;android-36" "build-tools;36.0.0"
 
       - name: Restore upload keystore from Actions secret
         if: github.event_name == 'workflow_dispatch'
@@ -105,96 +105,4 @@ jobs:
             source/app/build/outputs/bundle/release/app-release.aab
           fail_on_unmatched_files: true
 
-# Rebuild trigger: include latest private MindGym release source.
-
-# Rebuild trigger: compile latest status bar inset import.
-
-# Rebuild trigger: add 16dp top offset to Schulte and Stroop screens.
-
-# Rebuild trigger: correct single application-level system inset handling.
-
-# Rebuild trigger: add playable Memory Grid game.
-
-# Rebuild trigger: add playable Reaction Test game.
-
-# Rebuild trigger: slightly increase Reaction Test difficulty.
-
-# Rebuild trigger: add playable Sudoku game.
-
-# Rebuild trigger: replace Sudoku with timed Arithmetic Challenge.
-
-# Rebuild trigger: ensure mixed mode combines multiple operations.
-
-# Rebuild trigger: separate app entry point, navigation, and home screen.
-
-# Rebuild trigger: restore Compose imports after Stroop screen extraction.
-
-# Build trigger: Light Minimal redesign shell and compact level EXP card.
-
-# Rebuild trigger: fix composable context lookup in statistics screen.
-
-# Rebuild trigger: apply live accent/font settings and clear placeholder profile data.
-
-# Rebuild trigger: repair Compose nesting and connect settings callbacks correctly.
-
-# Trigger build for MindGym session history integration
-
-# Rebuild trigger: persist Speed Reader timed mode results.
-
-# Rebuild trigger: connect home total score to saved session history.
-
-# Rebuild trigger: Light Minimal redesign for Memory Grid.
-
-# Rebuild trigger: fix missing Compose imports in Memory Grid UI.
-
-# Rebuild trigger: Light Minimal UI redesign for Stroop Test.
-
-# Trigger build after making Stroop Test Vietnamese-only
-
-# Retry build after fixing Stroop language references
-
-# Trigger build for Stroop duration selector layout fix
-
-# Trigger build for Arithmetic screen Light Minimal redesign
-
-# Trigger build for Reaction Test Light Minimal redesign
-
-# Trigger build for Schulte Light Minimal UI redesign
-
-# Rebuild trigger: keep found Schulte cells visually unchanged
-
-# Rebuild trigger: Find Letter Light Minimal UI refinement
-
-# Rebuild trigger: add quiet ambient music only to general navigation screens; keep gameplay silent.
-
-# Rebuild trigger: increase ambient music volume for general screens.
-
-# Rebuild trigger: add approved MindGym adaptive launcher icon.
-
-# Rebuild trigger: reduce launcher artwork scale and improve icon spacing.
-
-# Rebuild trigger: use the brain-only MindGym launcher icon.
-
-# Rebuild trigger: use the user-approved MindGym logo artwork with safe adaptive-icon padding.
-
-# Rebuild trigger: fix launcher icon bitmap resource and preserve original artwork.
-
-# Rebuild trigger: add modest safe padding so full MindGym logo text stays visible in launcher.
-
-# Rebuild trigger: validate bilingual Vietnamese-English UI localization.
-
-# Rebuild trigger: validate corrected bilingual localization compilation.
-
-# Rebuild trigger: include final bilingual UI wording refinements.
-
-# Rebuild trigger: include corrected Find Letter bilingual introduction.
-
-# Rebuild trigger: add English exercise content for Speed Reader and Moving Reader.
-
-# Rebuild trigger: shuffle Speed Reader passages for every new session.
-
-# Rebuild trigger: add daily motivational notifications and consecutive-day streak reminders.
-
-# Rebuild trigger: persist recent notification history to avoid repeated messages.
-
-# Rebuild trigger: separate morning/evening streak reminders from other daily brain prompts.
+# Rebuild trigger: API 36 target and matching Android build toolchain.
