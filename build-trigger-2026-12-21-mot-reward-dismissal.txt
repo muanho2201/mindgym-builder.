@@ -1,0 +1,3 @@
+Rebuild trigger for MindGym rewarded-ad dismissal navigation fix.
+Source branch: feature/vip-lifetime
+Source commit: 13ea17069119b21d07ef75a9319c8f0cf37f3d96
