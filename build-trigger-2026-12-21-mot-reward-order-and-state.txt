@@ -1,0 +1,3 @@
+Rebuild trigger: robustly handle AdMob reward and dismissal callback order and drive MOT VIP gate from observable Compose state.
+Source branch: feature/vip-lifetime
+Source commits: f7f94fdc7c6fad0c2d93ba95eac671bd9fde553b, da4e15bd584678deaf30fdc2e7b3dc967c537a21
