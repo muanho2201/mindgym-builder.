@@ -105,4 +105,4 @@ jobs:
             source/app/build/outputs/bundle/release/app-release.aab
           fail_on_unmatched_files: true
 
-# Rebuild trigger: MOT card order and direct entry after rewarded trial; build source feature/vip-lifetime.
+# Rebuild trigger: deliver MOT rewarded trial navigation only after ad dismissal.
