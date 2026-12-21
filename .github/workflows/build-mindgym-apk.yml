@@ -105,4 +105,4 @@ jobs:
             source/app/build/outputs/bundle/release/app-release.aab
           fail_on_unmatched_files: true
 
-# Rebuild trigger: API 36 target and matching Android build toolchain.
+# Rebuild trigger: API 36 toolchain; source branch feature/vip-lifetime is built on push.
