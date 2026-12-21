@@ -105,4 +105,4 @@ jobs:
             source/app/build/outputs/bundle/release/app-release.aab
           fail_on_unmatched_files: true
 
-# Rebuild trigger: deliver MOT rewarded trial navigation only after ad dismissal.
+# Rebuild trigger: add Visual Memory Detective game to feature/vip-lifetime.
