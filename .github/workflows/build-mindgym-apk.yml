@@ -23,12 +23,14 @@ jobs:
     name: Build APK from private source
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      PRIVATE_SIGNED_QA: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[mindgym-private-signed-qa]') }}
     steps:
       - name: Checkout private MindGym source
         uses: actions/checkout@v4
         with:
           repository: muanho2201/mindgym
-          ref: ${{ inputs.source_branch || (github.event_name == 'push' && 'feature/vip-lifetime' || 'release') }}
+          ref: ${{ inputs.source_branch || (env.PRIVATE_SIGNED_QA == 'true' && 'b7c8eaf438cbc27e6df6684537c1b8a6f25b412c' || github.event_name == 'push' && 'feature/vip-lifetime' || 'release') }}
           token: ${{ secrets.MINDGYM_SOURCE_TOKEN }}
           path: source
 
@@ -54,7 +56,7 @@ jobs:
           sdkmanager "platforms;android-36" "build-tools;36.0.0"
 
       - name: Restore upload keystore from Actions secret
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' || env.PRIVATE_SIGNED_QA == 'true'
         env:
           MINDGYM_UPLOAD_KEYSTORE_BASE64: ${{ secrets.MINDGYM_UPLOAD_KEYSTORE_BASE64 }}
         run: |
@@ -63,7 +65,7 @@ jobs:
           test -s source/mindgym-upload.jks
 
       - name: Build debug APK
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && env.PRIVATE_SIGNED_QA != 'true'
         run: gradle --no-daemon -p source assembleDebug
 
       - name: Build debug APK and signed release AAB
@@ -77,12 +79,56 @@ jobs:
           gradle --no-daemon -p source assembleDebug
           gradle --no-daemon -p source bundleRelease
 
+      - name: Build signed QA AAB and unit tests
+        if: env.PRIVATE_SIGNED_QA == 'true'
+        env:
+          MINDGYM_UPLOAD_KEYSTORE_PATH: ${{ github.workspace }}/source/mindgym-upload.jks
+          MINDGYM_UPLOAD_STORE_PASSWORD: ${{ secrets.MINDGYM_UPLOAD_STORE_PASSWORD }}
+          MINDGYM_UPLOAD_KEY_ALIAS: ${{ secrets.MINDGYM_UPLOAD_KEY_ALIAS }}
+          MINDGYM_UPLOAD_KEY_PASSWORD: ${{ secrets.MINDGYM_UPLOAD_KEY_PASSWORD }}
+        run: |
+          gradle --no-daemon -p source testDebugUnitTest bundleRelease
+          test -s source/app/build/outputs/bundle/release/app-release.aab
+          test -s source/app/build/outputs/mapping/release/mapping.txt
+          jarsigner -verify source/app/build/outputs/bundle/release/app-release.aab
+          cat > /tmp/mindgym-qa-recipient.pem <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIENTCCAp2gAwIBAgIUanNx0bwiDN2i6ffmzJ5bFhZ3XwIwDQYJKoZIhvcNAQEL
+          BQAwKjEoMCYGA1UEAwwfTWluZEd5bSBRQSB0ZW1wb3JhcnkgZW5jcnlwdGlvbjAe
+          Fw0yNjEyMjYwMTA4MTJaFw0yNjEyMjgwMTA4MTJaMCoxKDAmBgNVBAMMH01pbmRH
+          eW0gUUEgdGVtcG9yYXJ5IGVuY3J5cHRpb24wggGiMA0GCSqGSIb3DQEBAQUAA4IB
+          jwAwggGKAoIBgQCuZrPDcJu+zQmWJWC5mNTNpAX0Rqfht8k4Mu79Tv4SzNR7vYdI
+          SE06dWcP2odn8CM8LkN+b8T7NSu6/BoY1rocFB12363R1xd6PWtT0FH+IX9SIgq/
+          8n+x/EV0G6/AiY1aAQCgEe41IWTR5FJUGoXoVz0fcejjEZGqhrEwHV0SkGfsI3wO
+          IIitdNzJVW4mbOCZXhw4zg0VBF1nOfw3LPg5H+4I1iygXD4e2x3BC716i2k39anY
+          q9OD4OSgFlijMmw8NjgUPq5hKkl/9icuWgMu4bEAcCUS0jgjkE3MhzuwkRHAH6ZX
+          dZWbbh70mHqSTiIf2fQ737OqDRMeuCujpPJAm2ZZYKFWl2LNLhgd8iNtfn6Q3xRO
+          H2Z0lyJiSaOtwP19Ka9JtTo2QflsfdL2sMa894KpvKgOvfyaGQBJCHC1c58NPXlx
+          HJkwtPA3OBqoEW4ynNyUwEN7d+HwhQQsJadJH8i+kiqeRgBEmLa2oVfqaqSzp2zV
+          tQGRnTP7CFHu4ncCAwEAAaNTMFEwHQYDVR0OBBYEFEYSEd0ni50DB+KweUAqKcwg
+          Aw/SMB8GA1UdIwQYMBaAFEYSEd0ni50DB+KweUAqKcwgAw/SMA8GA1UdEwEB/wQF
+          MAMBAf8wDQYJKoZIhvcNAQELBQADggGBAH1C3nki9stPSaH/7nf/h6i3YLUOQF+B
+          AssUnoFcgZxSAoX3F9gWmhUB6cyvdT/jFOpaHNADj0/TDPOapN3imgA4lSEew+P1
+          n+n19uKLjX3jN/iBY9ARAGyjkzqwb0yb+S+XeD3EntrXQvBEh3ktWWvzOrg2ibcg
+          lGg+eGKEif6Wa2ZU1a1oVhIlGW3h6axsXD/0bPOzoQBMlnoM/Ij2Dx/9F4jGKPGl
+          euSjfb4L/asNwTZ15rDcc89qHV35nCqiSdk2WGwEDYf+7iGbNb4XTIwGaJnecKZS
+          nzQsP+wENp/WW7kzF+cbL720Y37fGgYZ2d31wKYXsWy1QWpf2Bx//ohzQ5a8ywHu
+          C/5yMVN2TuT6lndwzUKinX2C987h9F34Vet5magIURp0BjUR7+1d7OrYwWJWcisD
+          YPDSbc53k3vL9jlGDe42SXqP8QayThyZiS1yO9r7utPYJDpxe9Qx3N0lYQieKe/D
+          /oGcZ6mTC1grULVmFw1RPX0Q3K8Z5SyEAw==
+          -----END CERTIFICATE-----
+          CERT
+          openssl cms -encrypt -binary -aes-256-cbc -outform DER \
+            -in source/app/build/outputs/bundle/release/app-release.aab \
+            -out mindgym-private-qa.aab.p7m /tmp/mindgym-qa-recipient.pem
+          test -s mindgym-private-qa.aab.p7m
+
       - name: Remove temporary upload keystore
-        if: always() && github.event_name == 'workflow_dispatch'
+        if: always() && (github.event_name == 'workflow_dispatch' || env.PRIVATE_SIGNED_QA == 'true')
         run: rm -f source/mindgym-upload.jks
 
       - name: Publish APK to this public builder repository
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && env.PRIVATE_SIGNED_QA != 'true'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: mindgym-apk-build-${{ github.run_number }}
@@ -103,6 +149,17 @@ jobs:
           files: |
             source/app/build/outputs/apk/debug/app-debug.apk
             source/app/build/outputs/bundle/release/app-release.aab
+          fail_on_unmatched_files: true
+
+      - name: Publish encrypted private QA bundle
+        if: env.PRIVATE_SIGNED_QA == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: mindgym-private-qa-build-${{ github.run_number }}
+          name: MindGym Encrypted QA Build ${{ github.run_number }}
+          prerelease: true
+          generate_release_notes: false
+          files: mindgym-private-qa.aab.p7m
           fail_on_unmatched_files: true
 
 # Rebuild trigger: add Visual Memory Detective game to feature/vip-lifetime.
