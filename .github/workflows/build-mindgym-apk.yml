@@ -30,7 +30,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: muanho2201/mindgym
-          ref: ${{ inputs.source_branch || (env.PRIVATE_SIGNED_QA == 'true' && '64275183bd7b1a870f2643d21354e5f986fdafe6' || github.event_name == 'push' && 'feature/vip-lifetime' || 'release') }}
+          ref: ${{ inputs.source_branch || (env.PRIVATE_SIGNED_QA == 'true' && '2af5b8a2eb8250c7f2ba39603555aab1a248071c' || github.event_name == 'push' && 'feature/vip-lifetime' || 'release') }}
           token: ${{ secrets.MINDGYM_SOURCE_TOKEN }}
           path: source
 
