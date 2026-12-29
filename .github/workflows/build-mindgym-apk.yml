@@ -30,7 +30,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: muanho2201/mindgym
-          ref: ${{ inputs.source_branch || (env.PRIVATE_SIGNED_QA == 'true' && '979b38a2bb41084606847ff4676f1467bc04e4b7' || github.event_name == 'push' && 'feature/vip-lifetime' || 'release') }}
+          ref: ${{ inputs.source_branch || (env.PRIVATE_SIGNED_QA == 'true' && 'b40ed35493f2f1a3cf931fefde4874f1f91ba58c' || github.event_name == 'push' && 'feature/vip-lifetime' || 'release') }}
           token: ${{ secrets.MINDGYM_SOURCE_TOKEN }}
           path: source
 
@@ -97,29 +97,29 @@ jobs:
           jarsigner -verify source/app/build/outputs/bundle/release/app-release.aab
           cat > /tmp/mindgym-qa-recipient.pem <<'CERT'
           -----BEGIN CERTIFICATE-----
-          MIIENTCCAp2gAwIBAgIUanNx0bwiDN2i6ffmzJ5bFhZ3XwIwDQYJKoZIhvcNAQEL
-          BQAwKjEoMCYGA1UEAwwfTWluZEd5bSBRQSB0ZW1wb3JhcnkgZW5jcnlwdGlvbjAe
-          Fw0yNjEyMjYwMTA4MTJaFw0yNjEyMjgwMTA4MTJaMCoxKDAmBgNVBAMMH01pbmRH
-          eW0gUUEgdGVtcG9yYXJ5IGVuY3J5cHRpb24wggGiMA0GCSqGSIb3DQEBAQUAA4IB
-          jwAwggGKAoIBgQCuZrPDcJu+zQmWJWC5mNTNpAX0Rqfht8k4Mu79Tv4SzNR7vYdI
-          SE06dWcP2odn8CM8LkN+b8T7NSu6/BoY1rocFB12363R1xd6PWtT0FH+IX9SIgq/
-          8n+x/EV0G6/AiY1aAQCgEe41IWTR5FJUGoXoVz0fcejjEZGqhrEwHV0SkGfsI3wO
-          IIitdNzJVW4mbOCZXhw4zg0VBF1nOfw3LPg5H+4I1iygXD4e2x3BC716i2k39anY
-          q9OD4OSgFlijMmw8NjgUPq5hKkl/9icuWgMu4bEAcCUS0jgjkE3MhzuwkRHAH6ZX
-          dZWbbh70mHqSTiIf2fQ737OqDRMeuCujpPJAm2ZZYKFWl2LNLhgd8iNtfn6Q3xRO
-          H2Z0lyJiSaOtwP19Ka9JtTo2QflsfdL2sMa894KpvKgOvfyaGQBJCHC1c58NPXlx
-          HJkwtPA3OBqoEW4ynNyUwEN7d+HwhQQsJadJH8i+kiqeRgBEmLa2oVfqaqSzp2zV
-          tQGRnTP7CFHu4ncCAwEAAaNTMFEwHQYDVR0OBBYEFEYSEd0ni50DB+KweUAqKcwg
-          Aw/SMB8GA1UdIwQYMBaAFEYSEd0ni50DB+KweUAqKcwgAw/SMA8GA1UdEwEB/wQF
-          MAMBAf8wDQYJKoZIhvcNAQELBQADggGBAH1C3nki9stPSaH/7nf/h6i3YLUOQF+B
-          AssUnoFcgZxSAoX3F9gWmhUB6cyvdT/jFOpaHNADj0/TDPOapN3imgA4lSEew+P1
-          n+n19uKLjX3jN/iBY9ARAGyjkzqwb0yb+S+XeD3EntrXQvBEh3ktWWvzOrg2ibcg
-          lGg+eGKEif6Wa2ZU1a1oVhIlGW3h6axsXD/0bPOzoQBMlnoM/Ij2Dx/9F4jGKPGl
-          euSjfb4L/asNwTZ15rDcc89qHV35nCqiSdk2WGwEDYf+7iGbNb4XTIwGaJnecKZS
-          nzQsP+wENp/WW7kzF+cbL720Y37fGgYZ2d31wKYXsWy1QWpf2Bx//ohzQ5a8ywHu
-          C/5yMVN2TuT6lndwzUKinX2C987h9F34Vet5magIURp0BjUR7+1d7OrYwWJWcisD
-          YPDSbc53k3vL9jlGDe42SXqP8QayThyZiS1yO9r7utPYJDpxe9Qx3N0lYQieKe/D
-          /oGcZ6mTC1grULVmFw1RPX0Q3K8Z5SyEAw==
+          MIIEOzCCAqOgAwIBAgIUMwx2sbU5TxLvCPuMJLI8fB8d0+0wDQYJKoZIhvcNAQEL
+          BQAwLTErMCkGA1UEAwwiTWluZEd5bSB0ZW1wb3JhcnkgYnVpbGQgZW5jcnlwdGlv
+          bjAeFw0yNjEyMjkwMjA2MTRaFw0yNzAxMDUwMjA2MTRaMC0xKzApBgNVBAMMIk1p
+          bmRHeW0gdGVtcG9yYXJ5IGJ1aWxkIGVuY3J5cHRpb24wggGiMA0GCSqGSIb3DQEB
+          AQUAA4IBjwAwggGKAoIBgQC28EiO80OCX7x+mwKyau6MDR9q/iACgb/Vt+D5Xq80
+          b3wcD7lgddu59jDFfcnS7zuH62p2W+FgKDLhwfinJJHlIN7kD16tIiMVyCb97jO5
+          t97Cqnjs33f7cd28tyxdfjdxjvo8eUgouVp9b7FP5zWlmso7yIRzjA0XXT8n5Pov
+          u3SrypbTEQosNkFydRXVqukt2jA+a9H7KmEifGhEtR5mBj+jgpxcGTKuBASh9KiU
+          6OD1PXkLpgydxZwdX/PUHfRQrmz5ofgUvYS0g7d03kZMox0z/pI9b4g0Dh2nr+t0
+          3ePM6SkCtfoTj7quP1RPDcItSlXWBgm+k73kNq67K41xuDzwiclCvBmpp62G4bP5
+          ZaACNWPBROekl8fYXGHfVdt7iiSHUoa3J2F3tYFZTcJPLs5xc/3F13hDTDJTIFhI
+          loUw2FRijCynIgtBuOrrt5hQj5lRhoAkIfp05L3rFPhTpkc9JuvyUp5Fgf9pgyxW
+          n6cSO6I+5XXbneHXLHX8nXcCAwEAAaNTMFEwHQYDVR0OBBYEFNdDX7Pxcg4v8sY5
+          UQZyt4XxrrveMB8GA1UdIwQYMBaAFNdDX7Pxcg4v8sY5UQZyt4XxrrveMA8GA1Ud
+          EwEB/wQFMAMBAf8wDQYJKoZIhvcNAQELBQADggGBAITd5RCGuTWJWExfDwuGxp7F
+          MkDTdpJhMNOFRI8vLVG0MKYjupzRcr3gg+imdhTYxtYFWbMaq4LsncZ+MrOGDW9D
+          D1JDQNVtkrCXY1Er/7+eZsOb855P8GvqxefybfuaVaT5gtS2+l0bb3J/55KNKtwM
+          riHE9YYRApuvXxeoX21HLrxqFyXWIf8gYi8dyDaDZpcab6lP+E89vGcRAhH4S/Ds
+          hE0c7INQ84pwNHdKc0iMQXaSL7mp03MykJPqxoViD12R2t6WEu4OJctO6Lp2bJMx
+          gfsEavl3rNrO1DvXsFCXPmT0ftWRKXdMD9bG5+MsadyS1EPVOsCSW48ekJVZoupX
+          0WOAB70xPHnvbouFFOs8QAsAnQhHbdQUoxzaRmTSacTlx/jCFc19JZpDh6BNNRxI
+          rXaEyXIgzE8/2gPew81b3Pbz53Ri17eQm5E+3/Io5whMNhssuLAnEQdKj8aiGoM2
+          nw7kYaYKCOOptgnIzZereFNCtPw4mOaxV5eAb6Mm8g==
           -----END CERTIFICATE-----
           CERT
           openssl cms -encrypt -binary -aes-256-cbc -outform DER \
